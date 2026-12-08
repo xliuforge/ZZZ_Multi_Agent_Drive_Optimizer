@@ -16,7 +16,7 @@ func calcLacerationMultiplier(critRate, laceration float64) float64 {
 }
 
 func claretInitialCritBonus(req OptimizeRequest, panelCritDmg float64) float64 {
-	if roleIsArmorer(req.RoleSystem) && agentNameContains(normalizedAgentName(req.CharacterName), "克拉蕾") {
+	if roleIsArmorer(req.RoleSystem) && (agentNameContains(normalizedAgentName(req.CharacterName), "克拉蕾") || agentNameContains(normalizedAgentName(req.CharacterName), "挽昼")) {
 		return math.Max(0, panelCritDmg) * 0.35
 	}
 	return 0

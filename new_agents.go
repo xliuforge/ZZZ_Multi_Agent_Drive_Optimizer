@@ -16,6 +16,15 @@ func isPhoenix(req OptimizeRequest) bool {
 // Conversions read initial panel values. Triggered energy/mastery buffs must not
 // feed back into these passives. Core parameters are refreshed by the client.
 func applyNewAgentCombatBonuses(combat, panel map[string]float64, req OptimizeRequest, energy float64) {
+	if strings.EqualFold(req.RoleSystem, "DEFENSE") && agentNameContains(normalizedAgentName(req.CharacterName), "知更鸟") {
+		// Guardian Aria reads initial HP. Assume Accent Beat is active; squad
+		// references never mutate another saved character's request.
+		hp := calcFinalHP(req.BaseHP, panel["BASE_HP"], panel["HP_PERCENT"], panel["HP_FLAT"])
+		defense := math.Min(800, math.Max(0, hp-16000)*0.08) * 1.25
+		combat["DEF_FLAT"] += defense
+		combat["ROBIN_SQUAD_DEF"] = defense
+		combat["ROBIN_SHIELD_CAP"] = hp * 0.12
+	}
 	if isRoxy(req) {
 		steps := math.Max(0, math.Floor((energy-1.2+1e-9)/0.01))
 		combat["ATK_FLAT"] += math.Min(combat["ROXY_ATK_CAP"], steps*5)

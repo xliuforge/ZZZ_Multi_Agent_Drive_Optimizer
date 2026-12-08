@@ -370,8 +370,8 @@ func TestDualReleaseRendering(t *testing.T) {
 	}
 	versionA := renderIndexPage(index, "A")
 	versionB := renderIndexPage(index, "B")
-	if !bytes.Contains(versionA, []byte("v2.3.31.1")) || !bytes.Contains(versionB, []byte("v2.3.31.1")) {
-		t.Fatal("v2.3.31.1 release label was not rendered")
+	if !bytes.Contains(versionA, []byte("v2.3.41.0")) || !bytes.Contains(versionB, []byte("v2.3.41.0")) {
+		t.Fatal("v2.3.41.0 release label was not rendered")
 	}
 	if bytes.Contains(versionA, []byte(`id="startScannerBtn"`)) || bytes.Contains(versionA, []byte(`>打开驱动盘扫描器</button>`)) {
 		t.Fatal("V1.05A must not render the scanner button")
@@ -1879,8 +1879,8 @@ func TestEveryCharacterHasCompletePanelBaseStats(t *testing.T) {
 	if err := json.Unmarshal(data, &characters); err != nil {
 		t.Fatal(err)
 	}
-	if len(characters) != 61 {
-		t.Fatalf("character rows = %d, want 61", len(characters))
+	if len(characters) != 64 {
+		t.Fatalf("character rows = %d, want 64", len(characters))
 	}
 	for _, character := range characters {
 		for _, field := range []string{"impact", "baseAnomalyProficiency", "baseAnomalyMastery"} {

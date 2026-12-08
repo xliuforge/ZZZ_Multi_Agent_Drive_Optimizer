@@ -1,6 +1,16 @@
 # 离线图片素材来源
 
-下载日期：2026-07-28
+## v2.3.41.0 新增头像（2026-12-07）
+
+当前代理人清单共64人。新增三张为Gachabase 3.4 REL圆形头像，均142×142，已下载到本地，运行时不请求远程资源。
+
+|代理人|文件|原图|SHA-256|
+|---|---|---|---|
+|赛维里安|`agents/agent-63.png`|[原图](https://cdn.gachabase.net/zzz/assets/66e7ede292d3cde92e66c45af8a39cf6.png)|`625e6d33ff18708a29d2ea2784a2e2fbaa3ac2d96340528bcef5f01dd0ab3650`|
+|挽昼|`agents/agent-64.png`|[原图](https://cdn.gachabase.net/zzz/assets/fcc8323ef7b5a942c7264c1b54932fd4.png)|`2eddce23d0d5dda69e40ad572efbf4a4d50334e013e159ca5852c71c69db410a`|
+|知更鸟|`agents/agent-65.png`|[原图](https://cdn.gachabase.net/zzz/assets/744028e38999495e78b8b7e444925ac9.png)|`05e8a89f6a9ec0813a931adf31b4935fa09480ce3a0c0118bf4e015bd2900bb0`|
+
+## 早期素材来源（2026-07-28）
 
 来源仓库：[Nwflower/zzz-atlas](https://github.com/Nwflower/zzz-atlas)（AGPL-3.0；仓库说明为学习交流、非盈利使用，游戏素材版权归米哈游所有）。本项目仅用于开源免费工具。原许可证副本随资源放在 `NWFLOWER_ZZZ_ATLAS_LICENSE.txt`。
 

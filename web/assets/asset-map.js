@@ -35,6 +35,9 @@ window.DRIVE_DISC_ASSETS = Object.freeze({
 window.AGENT_ASSETS = Object.freeze({
   '克拉蕾': '/assets/agents/agent-60.png',
   '洛克茜': '/assets/agents/agent-61.png',
+  '赛维里安': '/assets/agents/agent-63.png',
+  '挽昼': '/assets/agents/agent-64.png',
+  '知更鸟': '/assets/agents/agent-65.png',
   '菲欧妮': '/assets/agents/agent-62.png',
   '希格莉德': '/assets/agents/agent-59.png',
   '佩洛伊斯': '/assets/agents/agent-01.png',

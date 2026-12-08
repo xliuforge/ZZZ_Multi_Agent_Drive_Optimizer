@@ -14,7 +14,7 @@ function Inline-Markdown([string]$text) {
     $value = [regex]::Replace($value, '``([^`]+)``', '<code>$1</code>')
     $value = [regex]::Replace($value, '`([^`]+)`', '<code>$1</code>')
     $value = [regex]::Replace($value, '\*\*([^*]+)\*\*', '<strong>$1</strong>')
-    $value = [regex]::Replace($value, '\[([^]]+)\]\((https?://[^)]+)\)', '<a href="$2">$1</a>')
+    $value = [regex]::Replace($value, '\[([^]]+)\]\(((?:https?://|(?:web/|\./|\.\./))[^)\s]+)\)', '<a href="$2">$1</a>')
     return $value
 }
 

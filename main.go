@@ -40,8 +40,8 @@ const appVersion = 121
 // releaseEdition is set to A or B at build time with -ldflags "-X main.releaseEdition=A".
 // appVersion remains the persisted-state schema version so both editions can open
 // the same inventory without migrations.
-// v2.3.31.1: Phoenix release, revision 1, startup Scanner updates.
-const releaseSeries = "2.3.31.1"
+// v2.3.41.0: Severian, Sunbringer and Robin with release data.
+const releaseSeries = "2.3.41.0"
 
 var releaseEdition = "B"
 
@@ -4765,6 +4765,9 @@ func evaluateBuild(build []Disc, req OptimizeRequest, effects map[string]SetEffe
 		critMultiplier = calcLacerationMultiplier(critRate, combatStats["LACERATION_DMG"])
 		if strings.EqualFold(req.CharacterElement, "ELECTRIC") {
 			damageBonus += combatStats["ELECTRIC_SHARP_DMG"]
+		}
+		if strings.EqualFold(req.CharacterElement, "FIRE") {
+			damageBonus += combatStats["FIRE_SHARP_DMG"]
 		}
 	}
 	damageIndex := roleMetricForDamage * critMultiplier * (1 + damageBonus/100)

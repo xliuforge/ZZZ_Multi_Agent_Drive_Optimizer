@@ -1,10 +1,10 @@
 # ZZZ Multi-Agent Drive Optimizer
 
-当前发布版本：**v2.3.31.1**（2026-10-26）。本次新增 Scanner 启动后台检查与自动更新，保留洛克茜、菲欧妮及两人的专武和核心计算。产品需求与验收范围见 [PRD](PRD.md)，使用步骤见 [使用说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1_使用说明.md)。
+当前版本：**v2.3.41.0**（2026-12-07）。新增赛维里安、挽昼、知更鸟及专武、头像；包含核心0～F与音擎1～5阶。见[本次数据与计算口径](web/data/SEVERIAN_SUNBRINGER_ROBIN_SOURCES.md)。
 
-本项目采用四段自定义版号 `v2.3.31.1`：`2` 表示加强版计算器；`3.31` 表示绝区零 3.3 版本、第 1 位新角色（菲欧妮）；最后的 `.1` 表示该角色版本下的第 1 次修正。后续修正依次使用 `.2`、`.3`；新增下一位角色时改为 `v2.3.32.0`，修正号从 `.0` 重新开始。此规则不采用标准三段语义化版本含义。
+本项目采用四段自定义版号：`2`表示加强版计算器，`3.41`表示绝区零3.4版本上半，末尾`.0`表示该半期版本的首次构建；半期编号`1`为上半、`2`为下半，不按新增角色数量递增。操作步骤见[当前使用说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.md)，也可打开[HTML说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.html)或[PDF说明书](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明书.pdf)。目录仅保留当前版本的程序和说明。
 
-本次版号调整不改变库存数据格式；内部存储版本仍为121。Git发布标签采用`v2.3.31.1`，应在发布内容提交后标记对应提交。
+本次更新不改变库存数据格式；内部存储版本仍为121。Git发布标签为`v2.3.41.0`，发布附件与对应提交中的文件保持一致。
 
 《绝区零》本地驱动盘库存管理与多角色配装工具，面向 Windows x64。
 
@@ -64,6 +64,12 @@
 不同属性先按各自尺度归一化，再参与同优先级比较：暴击率按 2.4%、暴击伤害按 4.8%、攻击/生命/防御按对应基础属性的一次百分比词条、异常精通按 9 点、异常掌控和冲击力按 1 点、能量回复按 0.01。当前使用线性差距：低于目标承担完整惩罚，高出目标只承担同等归一化差距的 10%，因此排序倾向“宁可略高，不要低于目标”，但高出越多惩罚仍线性增加。
 
 异常掌控没有副词条，主要由角色基础/核心强化、音擎高级属性、6 号位主属性和套装效果决定。百分比掌控处于同一加成区相加，例如法厄同之歌 2 件套的 8% 不作为独立乘区。
+
+## 本次代理人与词条口径
+
+当前共64名代理人。赛维里安（强攻）、挽昼（锋御）、知更鸟（防护）及三把专武均已接入；数值、触发假设和未计算项见[资料说明](web/data/SEVERIAN_SUNBRINGER_ROBIN_SOURCES.md)。
+
+无需新增面板目标或有效词条复选框。仍使用原有九项面板目标和六类有效副词条；锐暴伤害、火属性锐化增伤、锐能、施盾提升等由角色/核心/音擎自动计算或展示，不作为驱动盘副词条计数。知更鸟全队参考不自动传给其他角色。
 
 ## 自定义有效词条
 
@@ -163,7 +169,7 @@ Scanner 使用独立项目 [ZztIsolation/ZZZ-Scanner.Next](https://github.com/Zz
 ```
 
 每次扫描会创建独立子目录。扫描完成后，在配装器中导入相应目录里的 `export.json`。
-如果 Scanner 明确提示权限不足、无法读取游戏窗口或无法开始扫描，请关闭程序后右键 `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1.exe`，选择“以管理员身份运行”，再通过页面打开 Scanner。正常情况下不需要管理员权限。
+如果 Scanner 明确提示权限不足、无法读取游戏窗口或无法开始扫描，请关闭程序后右键 `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe`，选择“以管理员身份运行”，再通过页面打开 Scanner。正常情况下不需要管理员权限。
 
 ## 数据文件
 
@@ -195,7 +201,7 @@ scanner\                      # 自动下载的 Scanner
 
 ```powershell
 go test ./... -skip '^TestBundledScannerIntegrity$'
-go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1.exe .
+go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe .
 ```
 
 `TestBundledScannerIntegrity` 用于检查另行制作的内置 Scanner 发行包；纯源码仓库没有预装 Scanner，因此普通源码测试应跳过该项。
@@ -212,12 +218,12 @@ go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1.e
 - `rsrc_windows_amd64.syso`：Windows AMD64 资源文件，构建时写入 EXE 图标和版本信息；源码仓库应保留。
 - `app_icon.ico`、`app_icon.png`：应用图标源文件。
 - `DRIVE_DISC_INTEROP.md`：通用驱动盘 JSON 互通说明。
-- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1.exe`：当前 Windows x64 发布版。
-- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1_使用说明.*`：Markdown、HTML 和 PDF 使用说明。
+- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe`：当前 Windows x64 版本。
+- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.*`：Markdown、HTML 和 PDF 使用说明。
 
 ## 洛克茜与菲欧妮（2026-10-26）
 
-新增洛克茜（风击破）、菲欧妮（火异常）及专武绯月银棺、涅槃初翎。支持核心0～F、音擎1～5阶及已保存目标刷新；默认最新职业为异常、角色为菲欧妮。
+新增洛克茜（风击破）、菲欧妮（火异常）及专武绯月银棺、涅槃初翎。支持核心0～F、音擎1～5阶及已保存目标刷新；该版本曾默认选择菲欧妮，当前默认选择防护职业的知更鸟。
 
 洛克茜的初始回能转化与菲欧妮的独立异常暴击仅进入实战参考。洛克茜核心F在3.12回能时转化封顶；菲欧妮初始掌控255时异常暴击率达到100%，独立于面板双暴。菲欧妮核心被动和音擎技能精通计入实战参考。
 
@@ -231,7 +237,9 @@ go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.31.1.e
 
 已接入希格莉德及骁骑礼赞，支持核心0～F、音擎1～5阶和多角色目标重新计算。巡空枪势暴击加成仅计入实战参考；核心F在无其他实战暴击加成时，面板34%达到实战满暴击。数据来源、取整差异和计算范围见 [希格莉德资料说明](web/data/SIGRID_SOURCES.md)。前端回归检查：`node tools/test_sigrid.js`。
 
-角色与音擎资料已经从页面代码拆分为独立 JSON。新增角色时主要修改 `web/data/characters.json`、`web/data/wengines.json` 和 `web/data/release-order.json`，再补充头像与资源映射即可。构建前运行测试；角色缺少冲击力、异常精通、异常掌控或能量回复时，完整性测试会失败。
+角色与音擎资料已经从页面代码拆分为独立 JSON。新增角色时主要修改 `web/data/characters.json`、`web/data/wengines.json` 和 `web/data/release-order.json`，再补充头像与资源映射即可。新增角色还须更新`tools/audit_roster.js`的角色清单与最新职业期望，并同步角色总数测试。保留无核心裸值、逐级核心和实战触发效果的分离；不得仅因新增机制就扩充驱动盘副词条或修改库存格式。
+
+构建前运行`go test ./...`、`node tools/audit_roster.js`、`node tools/validate_inline_js.js`及相应角色前端回归；本次新增回归为`node tools/test_release_agents.js`。角色缺少冲击力、异常精通、异常掌控或适用回复属性时，完整性测试会失败。
 ## 计算范围
 
 本工具计算角色等级、所选核心技、音擎基础/高级属性、驱动盘主副属性及可静态计算的套装效果。

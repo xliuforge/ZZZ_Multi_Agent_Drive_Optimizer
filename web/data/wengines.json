@@ -1,5 +1,117 @@
 [
   {
+    "name": "星韵流彩",
+    "character": "知更鸟",
+    "baseAtk": 713,
+    "base": {
+      "HP_PERCENT": 30
+    },
+    "ranks": [
+      {
+        "SHIELD_BONUS": 15,
+        "ROBIN_SQUAD_LACERATION_DMG": 15,
+        "ELEMENT_DMG": 17
+      },
+      {
+        "SHIELD_BONUS": 17.3,
+        "ROBIN_SQUAD_LACERATION_DMG": 17.3,
+        "ELEMENT_DMG": 19.6
+      },
+      {
+        "SHIELD_BONUS": 19.5,
+        "ROBIN_SQUAD_LACERATION_DMG": 19.5,
+        "ELEMENT_DMG": 22
+      },
+      {
+        "SHIELD_BONUS": 21.8,
+        "ROBIN_SQUAD_LACERATION_DMG": 21.8,
+        "ELEMENT_DMG": 24.6
+      },
+      {
+        "SHIELD_BONUS": 24,
+        "ROBIN_SQUAD_LACERATION_DMG": 24,
+        "ELEMENT_DMG": 27.2
+      }
+    ],
+    "note": "60级基础攻击713、生命30%。护盾提升、全队锐暴伤害按触发显示；追加攻击增伤按2层计入自身实战参考，不自动写入其他角色；实际需维持20秒内层数。",
+    "source": "https://zzz.gachabase.net/w-engines/14166/iridescent-starsong/release?lang=chs"
+  },
+  {
+    "name": "蜃炎梦火",
+    "character": "挽昼",
+    "role": "ARMORER",
+    "baseDef": 446,
+    "base": {
+      "DEF_PERCENT": 48
+    },
+    "ranks": [
+      {
+        "CRIT_RATE": 20,
+        "FIRE_DMG": 20,
+        "FIRE_SHARP_DMG": 10
+      },
+      {
+        "CRIT_RATE": 22,
+        "FIRE_DMG": 23,
+        "FIRE_SHARP_DMG": 11.5
+      },
+      {
+        "CRIT_RATE": 24,
+        "FIRE_DMG": 26,
+        "FIRE_SHARP_DMG": 13
+      },
+      {
+        "CRIT_RATE": 26,
+        "FIRE_DMG": 29,
+        "FIRE_SHARP_DMG": 14.5
+      },
+      {
+        "CRIT_RATE": 28,
+        "FIRE_DMG": 32,
+        "FIRE_SHARP_DMG": 16
+      }
+    ],
+    "note": "60级基础防御446、防御48%。技能暴击、火伤和火属性锐化增伤按进战/强化特殊技触发后的25秒计入实战；仅锋御可选。",
+    "source": "https://zzz.gachabase.net/w-engines/14160/dragonfire-mirage/release?lang=chs"
+  },
+  {
+    "name": "禁罪囚笼",
+    "character": "赛维里安",
+    "baseAtk": 713,
+    "base": {
+      "CRIT_RATE": 24
+    },
+    "ranks": [
+      {
+        "CRIT_RATE": 20,
+        "ATK_PERCENT": 10,
+        "WIND_RES_IGNORE": 15
+      },
+      {
+        "CRIT_RATE": 23,
+        "ATK_PERCENT": 11.5,
+        "WIND_RES_IGNORE": 17.3
+      },
+      {
+        "CRIT_RATE": 26,
+        "ATK_PERCENT": 13,
+        "WIND_RES_IGNORE": 19.5
+      },
+      {
+        "CRIT_RATE": 29,
+        "ATK_PERCENT": 14.5,
+        "WIND_RES_IGNORE": 21.8
+      },
+      {
+        "CRIT_RATE": 32,
+        "ATK_PERCENT": 16,
+        "WIND_RES_IGNORE": 24
+      }
+    ],
+    "note": "60级基础攻击713、暴击率24%。技能暴击与普攻命中后攻击提升按触发计实战；无视风抗仅展示，不计敌方抗性。",
+    "source": "https://zzz.gachabase.net/w-engines/14163/incarcerating-grip/release?lang=chs"
+  },
+  {
     "name": "涅槃初翎",
     "character": "菲欧妮",
     "baseAtk": 713,
@@ -8,24 +120,24 @@
     },
     "ranks": [
       {
-        "ANOMALY_PROFICIENCY": 90.0,
-        "FIRE_DMG": 40.0
+        "ANOMALY_PROFICIENCY": 90,
+        "FIRE_DMG": 40
       },
       {
-        "ANOMALY_PROFICIENCY": 99.0,
-        "FIRE_DMG": 44.0
+        "ANOMALY_PROFICIENCY": 99,
+        "FIRE_DMG": 44
       },
       {
-        "ANOMALY_PROFICIENCY": 108.0,
-        "FIRE_DMG": 48.0
+        "ANOMALY_PROFICIENCY": 108,
+        "FIRE_DMG": 48
       },
       {
-        "ANOMALY_PROFICIENCY": 117.0,
-        "FIRE_DMG": 52.0
+        "ANOMALY_PROFICIENCY": 117,
+        "FIRE_DMG": 52
       },
       {
-        "ANOMALY_PROFICIENCY": 126.0,
-        "FIRE_DMG": 56.0
+        "ANOMALY_PROFICIENCY": 126,
+        "FIRE_DMG": 56
       }
     ],
     "note": "60级基础攻击713，高级属性异常掌控30%。异常精通技能计入实战；火伤按全队异常伤害暴击已触发计算，持续20秒。异常暴击独立于普通面板双暴，初始异常掌控转化只读取静态面板。"
@@ -39,34 +151,34 @@
     },
     "ranks": [
       {
-        "CRIT_RATE": 24.0,
-        "WIND_RES_IGNORE": 15.0,
-        "EX_DAZE_BONUS": 16.0,
-        "OTHER_SQUAD_DMG_BONUS": 20.0
+        "CRIT_RATE": 24,
+        "WIND_RES_IGNORE": 15,
+        "EX_DAZE_BONUS": 16,
+        "OTHER_SQUAD_DMG_BONUS": 20
       },
       {
-        "CRIT_RATE": 26.0,
+        "CRIT_RATE": 26,
         "WIND_RES_IGNORE": 17.3,
         "EX_DAZE_BONUS": 18.4,
-        "OTHER_SQUAD_DMG_BONUS": 23.0
+        "OTHER_SQUAD_DMG_BONUS": 23
       },
       {
-        "CRIT_RATE": 28.0,
+        "CRIT_RATE": 28,
         "WIND_RES_IGNORE": 19.5,
         "EX_DAZE_BONUS": 20.8,
-        "OTHER_SQUAD_DMG_BONUS": 26.0
+        "OTHER_SQUAD_DMG_BONUS": 26
       },
       {
-        "CRIT_RATE": 30.0,
+        "CRIT_RATE": 30,
         "WIND_RES_IGNORE": 21.8,
         "EX_DAZE_BONUS": 23.2,
-        "OTHER_SQUAD_DMG_BONUS": 29.0
+        "OTHER_SQUAD_DMG_BONUS": 29
       },
       {
-        "CRIT_RATE": 32.0,
-        "WIND_RES_IGNORE": 24.0,
+        "CRIT_RATE": 32,
+        "WIND_RES_IGNORE": 24,
         "EX_DAZE_BONUS": 25.6,
-        "OTHER_SQUAD_DMG_BONUS": 32.0
+        "OTHER_SQUAD_DMG_BONUS": 32
       }
     ],
     "note": "60级基础攻击713，高级属性能量自动回复60%。技能暴击率仅计入实战；无视风抗、强化特殊技失衡加成仅展示；全队其他角色增伤不作用于佩戴者，也不自动传递给多角色目标。"

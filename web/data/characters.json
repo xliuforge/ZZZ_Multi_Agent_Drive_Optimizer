@@ -1,5 +1,217 @@
 [
   {
+    "name": "知更鸟",
+    "fullName": "知更鸟",
+    "rank": "S",
+    "role": "DEFENSE",
+    "element": "ETHER",
+    "faction": "未明界域",
+    "hp": 8754,
+    "atk": 675,
+    "def": 706,
+    "impact": 90,
+    "baseAnomalyProficiency": 95,
+    "baseAnomalyMastery": 96,
+    "baseEnergyRegen": 1.2,
+    "coreStatsByLevel": [
+      {},
+      {
+        "HP_PERCENT": 6
+      },
+      {
+        "HP_PERCENT": 6,
+        "BASE_ATK": 25
+      },
+      {
+        "HP_PERCENT": 12,
+        "BASE_ATK": 25
+      },
+      {
+        "HP_PERCENT": 12,
+        "BASE_ATK": 50
+      },
+      {
+        "HP_PERCENT": 18,
+        "BASE_ATK": 50
+      },
+      {
+        "HP_PERCENT": 18,
+        "BASE_ATK": 75
+      }
+    ],
+    "source": "https://zzz.gachabase.net/agents/1661/robin/release?lang=chs",
+    "baseAtkBonus": 75,
+    "coreCombatByLevel": [
+      {
+        "ELEMENT_DMG": 10
+      },
+      {
+        "ELEMENT_DMG": 11.7
+      },
+      {
+        "ELEMENT_DMG": 13.3
+      },
+      {
+        "ELEMENT_DMG": 15
+      },
+      {
+        "ELEMENT_DMG": 16.7
+      },
+      {
+        "ELEMENT_DMG": 18.3
+      },
+      {
+        "ELEMENT_DMG": 20
+      }
+    ],
+    "coreDetail": "无核心攻击675；核心生命百分比和基础攻击独立计入面板。和鸣护盾增伤、幕后协奏及重音强化按触发计实战参考；防御增益读取初始生命，26000达到1000防御（含重音25%）。队伍参考仅展示，不改写其他配装目标；未计影画、循环或额外能力。"
+  },
+  {
+    "name": "挽昼",
+    "fullName": "挽昼",
+    "rank": "S",
+    "role": "ARMORER",
+    "element": "FIRE",
+    "faction": "罗斯凯利法",
+    "hp": 5736,
+    "atk": 0,
+    "def": 441,
+    "impact": 93,
+    "baseAnomalyProficiency": 77,
+    "baseAnomalyMastery": 78,
+    "baseEnergyRegen": 0,
+    "coreStatsByLevel": [
+      {},
+      {
+        "CRIT_RATE": 4.8
+      },
+      {
+        "CRIT_RATE": 9.6
+      },
+      {
+        "CRIT_RATE": 14.4
+      },
+      {
+        "CRIT_RATE": 19.2
+      },
+      {
+        "CRIT_RATE": 24
+      },
+      {
+        "CRIT_RATE": 28.8
+      }
+    ],
+    "source": "https://zzz.gachabase.net/agents/1601/sunbringer/release?lang=chs",
+    "elementLabel": "燎源",
+    "baseLacerationDmg": 150,
+    "baseSharpnessRegen": 1.5,
+    "coreCombatByLevel": [
+      {
+        "CRIT_RATE": 22,
+        "DEF_IGNORE": 11
+      },
+      {
+        "CRIT_RATE": 25,
+        "DEF_IGNORE": 12.5
+      },
+      {
+        "CRIT_RATE": 28,
+        "DEF_IGNORE": 14
+      },
+      {
+        "CRIT_RATE": 31,
+        "DEF_IGNORE": 15.5
+      },
+      {
+        "CRIT_RATE": 34,
+        "DEF_IGNORE": 17
+      },
+      {
+        "CRIT_RATE": 37,
+        "DEF_IGNORE": 18.5
+      },
+      {
+        "CRIT_RATE": 40,
+        "DEF_IGNORE": 20
+      }
+    ],
+    "coreDetail": "燎源按火属性加成计算；以防御力×锐暴期望评分，初始暴伤每1%转0.35%初始暴击，200%实战暴击封顶。极昼按触发计算；无视防御仅展示，未模拟敌方防御、烬痕/烬灭循环、队伍额外能力和影画。"
+  },
+  {
+    "name": "赛维里安",
+    "fullName": "赛维里安·洛威尔",
+    "rank": "S",
+    "role": "ATTACK",
+    "element": "WIND",
+    "faction": "治安局·都市秩序部",
+    "hp": 7826,
+    "atk": 858,
+    "def": 606,
+    "impact": 94,
+    "baseAnomalyProficiency": 90,
+    "baseAnomalyMastery": 91,
+    "baseEnergyRegen": 1.2,
+    "coreStatsByLevel": [
+      {},
+      {
+        "CRIT_DMG": 9.6
+      },
+      {
+        "BASE_ATK": 25,
+        "CRIT_DMG": 9.6
+      },
+      {
+        "BASE_ATK": 25,
+        "CRIT_DMG": 19.2
+      },
+      {
+        "BASE_ATK": 50,
+        "CRIT_DMG": 19.2
+      },
+      {
+        "BASE_ATK": 50,
+        "CRIT_DMG": 28.8
+      },
+      {
+        "BASE_ATK": 75,
+        "CRIT_DMG": 28.8
+      }
+    ],
+    "source": "https://zzz.gachabase.net/agents/1631/severian/release?lang=chs",
+    "baseAtkBonus": 75,
+    "coreCombatByLevel": [
+      {
+        "CRIT_DMG": 30,
+        "ELEMENT_DMG": 12.5
+      },
+      {
+        "CRIT_DMG": 35,
+        "ELEMENT_DMG": 14.6
+      },
+      {
+        "CRIT_DMG": 40,
+        "ELEMENT_DMG": 16.7
+      },
+      {
+        "CRIT_DMG": 45,
+        "ELEMENT_DMG": 18.8
+      },
+      {
+        "CRIT_DMG": 50,
+        "ELEMENT_DMG": 20.8
+      },
+      {
+        "CRIT_DMG": 55,
+        "ELEMENT_DMG": 22.9
+      },
+      {
+        "CRIT_DMG": 60,
+        "ELEMENT_DMG": 25
+      }
+    ],
+    "coreDetail": "按60级无核心攻击858、暴伤50%入库；核心静态成长逐级计算。核心自身暴伤与增伤计入实战参考；队伍条件的额外风增伤和暴击转攻击、影画、敌方风抗与技能循环不计入。"
+  },
+  {
     "name": "菲欧妮",
     "fullName": "菲欧妮·蕾法爱菈",
     "rank": "S",
@@ -19,32 +231,32 @@
     },
     "coreCombatByLevel": [
       {
-        "ANOMALY_PROFICIENCY": 43.0,
+        "ANOMALY_PROFICIENCY": 43,
         "ANOMALY_CRIT_DMG": 12.5
       },
       {
-        "ANOMALY_PROFICIENCY": 50.0,
+        "ANOMALY_PROFICIENCY": 50,
         "ANOMALY_CRIT_DMG": 14.6
       },
       {
-        "ANOMALY_PROFICIENCY": 57.0,
+        "ANOMALY_PROFICIENCY": 57,
         "ANOMALY_CRIT_DMG": 16.7
       },
       {
-        "ANOMALY_PROFICIENCY": 64.0,
+        "ANOMALY_PROFICIENCY": 64,
         "ANOMALY_CRIT_DMG": 18.8
       },
       {
-        "ANOMALY_PROFICIENCY": 71.0,
+        "ANOMALY_PROFICIENCY": 71,
         "ANOMALY_CRIT_DMG": 20.8
       },
       {
-        "ANOMALY_PROFICIENCY": 78.0,
+        "ANOMALY_PROFICIENCY": 78,
         "ANOMALY_CRIT_DMG": 22.9
       },
       {
-        "ANOMALY_PROFICIENCY": 85.0,
-        "ANOMALY_CRIT_DMG": 25.0
+        "ANOMALY_PROFICIENCY": 85,
+        "ANOMALY_CRIT_DMG": 25
       }
     ],
     "coreDetail": "60级未升级核心：生命7673、攻击797、防御612、异常掌控116。核心F常驻基础攻击+75、基础异常掌控+36；核心被动异常精通43/50/57/64/71/78/85按实战参考计入。灼蚀按已触发计算：异常暴击率30%+超过155点初始异常掌控×0.7%，255点封顶100%；异常暴伤随核心0～F为12.5/14.6/16.7/18.8/20.8/22.9/25%。独立于面板双暴。异常伤害指数为攻击×实战精通/100×异常暴击期望×增伤的配装参考，不模拟异放倍率、技能循环、敌方抗性、队伍额外15%异常暴伤或影画。"
@@ -69,46 +281,46 @@
     },
     "coreCombatByLevel": [
       {
-        "ROXY_ATK_CAP": 480.0,
-        "ROXY_IMPACT_CAP": 40.0,
-        "ROXY_CRIT_DMG_CAP": 22.0,
-        "ROXY_LACERATION_CAP": 10.0
+        "ROXY_ATK_CAP": 480,
+        "ROXY_IMPACT_CAP": 40,
+        "ROXY_CRIT_DMG_CAP": 22,
+        "ROXY_LACERATION_CAP": 10
       },
       {
-        "ROXY_ATK_CAP": 560.0,
-        "ROXY_IMPACT_CAP": 46.0,
-        "ROXY_CRIT_DMG_CAP": 25.0,
+        "ROXY_ATK_CAP": 560,
+        "ROXY_IMPACT_CAP": 46,
+        "ROXY_CRIT_DMG_CAP": 25,
         "ROXY_LACERATION_CAP": 11.5
       },
       {
-        "ROXY_ATK_CAP": 640.0,
-        "ROXY_IMPACT_CAP": 52.0,
-        "ROXY_CRIT_DMG_CAP": 28.0,
-        "ROXY_LACERATION_CAP": 13.0
+        "ROXY_ATK_CAP": 640,
+        "ROXY_IMPACT_CAP": 52,
+        "ROXY_CRIT_DMG_CAP": 28,
+        "ROXY_LACERATION_CAP": 13
       },
       {
-        "ROXY_ATK_CAP": 720.0,
-        "ROXY_IMPACT_CAP": 58.0,
-        "ROXY_CRIT_DMG_CAP": 31.0,
+        "ROXY_ATK_CAP": 720,
+        "ROXY_IMPACT_CAP": 58,
+        "ROXY_CRIT_DMG_CAP": 31,
         "ROXY_LACERATION_CAP": 14.5
       },
       {
-        "ROXY_ATK_CAP": 800.0,
-        "ROXY_IMPACT_CAP": 64.0,
-        "ROXY_CRIT_DMG_CAP": 34.0,
-        "ROXY_LACERATION_CAP": 16.0
+        "ROXY_ATK_CAP": 800,
+        "ROXY_IMPACT_CAP": 64,
+        "ROXY_CRIT_DMG_CAP": 34,
+        "ROXY_LACERATION_CAP": 16
       },
       {
-        "ROXY_ATK_CAP": 880.0,
-        "ROXY_IMPACT_CAP": 70.0,
-        "ROXY_CRIT_DMG_CAP": 37.0,
+        "ROXY_ATK_CAP": 880,
+        "ROXY_IMPACT_CAP": 70,
+        "ROXY_CRIT_DMG_CAP": 37,
         "ROXY_LACERATION_CAP": 17.5
       },
       {
-        "ROXY_ATK_CAP": 960.0,
+        "ROXY_ATK_CAP": 960,
         "ROXY_IMPACT_CAP": 76.8,
-        "ROXY_CRIT_DMG_CAP": 40.0,
-        "ROXY_LACERATION_CAP": 20.0
+        "ROXY_CRIT_DMG_CAP": 40,
+        "ROXY_LACERATION_CAP": 20
       }
     ],
     "coreDetail": "60级未升级核心：生命8418、攻击666、防御641。核心0～F分别提供攻击转化上限480/560/640/720/800/880/960，冲击转化上限40/46/52/58/64/70/76.8；初始回能超过1.2每0.01转化5攻击和0.4冲击，仅计入实战。浸染/净化增益按已触发计算，依据实战暴击率提供自身风伤暴伤，同时展示全队暴伤/锐暴上限；不自动传递到其他目标。额外能力的队伍条件、失衡易伤、影画与覆盖率不自动计入。"
