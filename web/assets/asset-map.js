@@ -29,7 +29,9 @@ window.DRIVE_DISC_ASSETS = Object.freeze({
   '拂晓行纪': '/assets/drive-discs/drive-disc-28.png',
   '荧光蛛眼': null,
   '谶羽之誓': '/assets/drive-discs/drive-disc-29.png',
-  '荆棘玫瑰': '/assets/drive-discs/drive-disc-30.png'
+  '荆棘玫瑰': '/assets/drive-discs/drive-disc-30.png',
+  '星之碑': '/assets/drive-discs/drive-disc-31.png',
+  '赤翼夜曲': '/assets/drive-discs/drive-disc-32.png'
 });
 
 window.AGENT_ASSETS = Object.freeze({

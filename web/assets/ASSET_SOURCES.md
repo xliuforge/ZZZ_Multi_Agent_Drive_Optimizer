@@ -1,5 +1,15 @@
 # 离线图片素材来源
 
+## v2.3.41.1 新增驱动盘（2026-12-13）
+
+两套均采用3.4 REL原始152×152 PNG，直接离线使用，不进行二次裁切。
+
+|套装|文件|原图|SHA-256|
+|---|---|---|---|
+|星之碑|`drive-discs/drive-disc-31.png`|[原图](https://cdn.gachabase.net/zzz/assets/f07096351950a4917e10b042a41c1063.png)|`da211dbcbc5943ac02405501f5bb1db7578cccec76cc32646f1e159df6804597`|
+|赤翼夜曲|`drive-discs/drive-disc-32.png`|[原图](https://cdn.gachabase.net/zzz/assets/3f709574db3c036a0bd2ffb745aefe4b.png)|`d8d9a30889f85e603e90ac76c00f1a654bd2240aacbda579cbacad0d869b6764`|
+
+
 ## v2.3.41.0 新增头像（2026-12-07）
 
 当前代理人清单共64人。新增三张为Gachabase 3.4 REL圆形头像，均142×142，已下载到本地，运行时不请求远程资源。

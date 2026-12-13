@@ -1,12 +1,25 @@
 # ZZZ Multi-Agent Drive Optimizer
 
-当前版本：**v2.3.41.0**（2026-12-07）。新增赛维里安、挽昼、知更鸟及专武、头像；包含核心0～F与音擎1～5阶。见[本次数据与计算口径](web/data/SEVERIAN_SUNBRINGER_ROBIN_SOURCES.md)。
+当前版本：**v2.3.41.1**（2026-12-13）。补齐星之碑、赤翼夜曲的套装效果、图标与排序。见[驱动盘资料与计算口径](web/data/DRIVE_SETS_34_SOURCES.md)。继续支持64名代理人及核心0～F、音擎1～5阶。
 
-本项目采用四段自定义版号：`2`表示加强版计算器，`3.41`表示绝区零3.4版本上半，末尾`.0`表示该半期版本的首次构建；半期编号`1`为上半、`2`为下半，不按新增角色数量递增。操作步骤见[当前使用说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.md)，也可打开[HTML说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.html)或[PDF说明书](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明书.pdf)。目录仅保留当前版本的程序和说明。
+本项目采用四段自定义版号：`2`表示加强版计算器，`3.41`表示绝区零3.4版本上半，末尾`.1`表示该半期版本的第1次修订，首次构建为`.0`；半期编号`1`为上半、`2`为下半，不按新增角色数量递增。操作步骤见[当前使用说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1_使用说明.md)，也可打开[HTML说明](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1_使用说明.html)或[PDF说明书](ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1_使用说明书.pdf)。目录仅保留当前版本的程序和说明。
 
-本次更新不改变库存数据格式；内部存储版本仍为121。Git发布标签为`v2.3.41.0`，发布附件与对应提交中的文件保持一致。
+本次更新不改变库存数据格式；内部存储版本仍为121。Git发布标签为`v2.3.41.1`，发布附件与对应提交中的文件保持一致。
 
 《绝区零》本地驱动盘库存管理与多角色配装工具，面向 Windows x64。
+
+## 本次驱动盘更新（2026-12-13）
+
+新增星之碑、赤翼夜曲，可用于录入、导入和4+2搜索，离线图标与版本倒序已补齐。
+
+|套装|2件套|4件套与计算范围|
+|---|---|---|
+|星之碑|防御+16%，计入面板|暴击+12%计入实战；火属性锐化无视防御20%仅展示，不模拟敌方防御|
+|赤翼夜曲|能量自动回复+20%，计入面板|暴伤+30%计入实战，失衡值+5%单列；击破角色实战暴击≥50%且招式触发后，显示全队锐化增伤8%（25秒）|
+
+赤翼夜曲的50%暴击门槛只限制团队增伤，不限制暴伤与失衡加成；失衡值提升不等于冲击力提升。团队参考不自动传给其他配装目标。无需新增面板目标或有效副词条。星之碑旧快照中的16%无视防御不采用，当前使用20%。
+
+更新后请重新计算已保存目标，使新套装效果生效。详细来源与边界见[3.4驱动盘资料](web/data/DRIVE_SETS_34_SOURCES.md)。
 
 ## 项目来源
 
@@ -169,7 +182,7 @@ Scanner 使用独立项目 [ZztIsolation/ZZZ-Scanner.Next](https://github.com/Zz
 ```
 
 每次扫描会创建独立子目录。扫描完成后，在配装器中导入相应目录里的 `export.json`。
-如果 Scanner 明确提示权限不足、无法读取游戏窗口或无法开始扫描，请关闭程序后右键 `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe`，选择“以管理员身份运行”，再通过页面打开 Scanner。正常情况下不需要管理员权限。
+如果 Scanner 明确提示权限不足、无法读取游戏窗口或无法开始扫描，请关闭程序后右键 `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1.exe`，选择“以管理员身份运行”，再通过页面打开 Scanner。正常情况下不需要管理员权限。
 
 ## 数据文件
 
@@ -201,7 +214,7 @@ scanner\                      # 自动下载的 Scanner
 
 ```powershell
 go test ./... -skip '^TestBundledScannerIntegrity$'
-go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe .
+go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1.exe .
 ```
 
 `TestBundledScannerIntegrity` 用于检查另行制作的内置 Scanner 发行包；纯源码仓库没有预装 Scanner，因此普通源码测试应跳过该项。
@@ -218,8 +231,8 @@ go build -ldflags="-H=windowsgui" -o ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.e
 - `rsrc_windows_amd64.syso`：Windows AMD64 资源文件，构建时写入 EXE 图标和版本信息；源码仓库应保留。
 - `app_icon.ico`、`app_icon.png`：应用图标源文件。
 - `DRIVE_DISC_INTEROP.md`：通用驱动盘 JSON 互通说明。
-- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0.exe`：当前 Windows x64 版本。
-- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.0_使用说明.*`：Markdown、HTML 和 PDF 使用说明。
+- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1.exe`：当前 Windows x64 版本。
+- `ZZZ_Multi_Agent_Drive_Optimizer_v2.3.41.1_使用说明.*`：Markdown、HTML 和 PDF 使用说明。
 
 ## 洛克茜与菲欧妮（2026-10-26）
 

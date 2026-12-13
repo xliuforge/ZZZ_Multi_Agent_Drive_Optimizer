@@ -40,8 +40,8 @@ const appVersion = 121
 // releaseEdition is set to A or B at build time with -ldflags "-X main.releaseEdition=A".
 // appVersion remains the persisted-state schema version so both editions can open
 // the same inventory without migrations.
-// v2.3.41.0: Severian, Sunbringer and Robin with release data.
-const releaseSeries = "2.3.41.0"
+// v2.3.41.1: Add the two 3.4 release drive-disc sets.
+const releaseSeries = "2.3.41.1"
 
 var releaseEdition = "B"
 
@@ -468,7 +468,7 @@ var rollValue = map[string]float64{
 }
 
 var builtinSetNames = []string{
-	"啄木鸟电音", "震星迪斯科", "河豚电音", "激素朋克", "摇摆爵士", "灵魂摇滚", "自由蓝调", "极地重金属", "炎狱重金属", "雷暴重金属", "獠牙重金属", "混沌重金属", "原始朋克", "混沌爵士", "折枝剑歌", "静听嘉音", "法厄同之歌", "如影相随", "云岿如我", "山大王", "月光骑士颂", "拂晓生花", "雪兔梦游仙境", "囚徒手记", "流光咏叹", "沧浪行歌", "呼啸沙龙", "拂晓行纪", "荧光蛛眼", "谶羽之誓", "荆棘玫瑰",
+	"啄木鸟电音", "震星迪斯科", "河豚电音", "激素朋克", "摇摆爵士", "灵魂摇滚", "自由蓝调", "极地重金属", "炎狱重金属", "雷暴重金属", "獠牙重金属", "混沌重金属", "原始朋克", "混沌爵士", "折枝剑歌", "静听嘉音", "法厄同之歌", "如影相随", "云岿如我", "山大王", "月光骑士颂", "拂晓生花", "雪兔梦游仙境", "囚徒手记", "流光咏叹", "沧浪行歌", "呼啸沙龙", "拂晓行纪", "荧光蛛眼", "谶羽之誓", "荆棘玫瑰", "星之碑", "赤翼夜曲",
 }
 
 var builtinSetNameLookup = func() map[string]string {
@@ -494,6 +494,8 @@ var ocrSlotMainAllowed = map[int]map[string]bool{
 }
 
 var defaultEffects = []SetEffect{
+	{SetName: "星之碑", TwoStat: "DEF_PERCENT", TwoValue: 16, Note: "3.4：4件套暴击率+12%；火属性锐化无视防御20%仅展示"},
+	{SetName: "赤翼夜曲", TwoStat: "ENERGY_REGEN", TwoValue: 20, Note: "3.4：4件套暴伤+30%、失衡值+5%；击破角色满足50%暴击门槛后全队锐化+8%仅作队伍参考"},
 	{SetName: "啄木鸟电音", TwoStat: "CRIT_RATE", TwoValue: 8, FourStat: "", FourValue: 0, Note: "2件套静态加成；4件套可按需手动填写"},
 	{SetName: "激素朋克", TwoStat: "ATK_PERCENT", TwoValue: 10, FourStat: "", FourValue: 0, Note: "2件套静态加成"},
 	{SetName: "河豚电音", TwoStat: "PEN_RATIO", TwoValue: 8, FourStat: "", FourValue: 0, Note: "2件套静态加成"},
@@ -516,6 +518,8 @@ var defaultEffects = []SetEffect{
 // show them unless a combat state is active, and their uptime differs by team and
 // rotation.
 var twoPiecePanelBonuses = map[string][]StatValue{
+	"星之碑":    {{Type: "DEF_PERCENT", Value: 16}},
+	"赤翼夜曲":   {{Type: "ENERGY_REGEN", Value: 20}},
 	"啄木鸟电音":  {{Type: "CRIT_RATE", Value: 8}},
 	"震星迪斯科":  {{Type: "IMPACT", Value: 6}},
 	"河豚电音":   {{Type: "PEN_RATIO", Value: 8}},
@@ -548,6 +552,8 @@ var twoPiecePanelBonuses = map[string][]StatValue{
 // only for ranking reference. They are intentionally not mixed into panel stats
 // or the user-entered panel crit-rate target.
 var fourPieceCombatBonuses = map[string][]StatValue{
+	"星之碑":  {{Type: "CRIT_RATE", Value: 12}},
+	"赤翼夜曲": {{Type: "CRIT_DMG", Value: 30}, {Type: "DAZE_BONUS", Value: 5}},
 	// 云岿如我：强化特殊技/连携技/终结技触发后暴击率+4%，最多3层；满层贯穿伤害+10%。
 	"云岿如我": {{Type: "CRIT_RATE", Value: 12}, {Type: "SHEER_DMG_BONUS", Value: 10}},
 	// 呼啸沙龙：强化特殊技叠满后异常精通+50；触发风化后造成伤害+18%。
@@ -4734,6 +4740,7 @@ func evaluateBuild(build []Disc, req OptimizeRequest, effects map[string]SetEffe
 	applyConditionalFourPieceCombatBonuses(combatStats, setCounts, req.CharacterElement)
 	applyThornedRoseCombatBonus(combatStats, stats, setCounts, req.BaseDEF)
 	initialEnergyRegen, finalAnomalyMastery := applyCharacterCombatBonuses(combatStats, stats, req)
+	applyNewDriveSetReferences(combatStats, setCounts, req)
 	critRate := math.Min(critCap, req.BaseCritRate+req.ExtraCritRate+combatStats["CRIT_RATE"]+initialCritBonus)
 	critDmg := req.BaseCritDmg + req.ExtraCritDmg + combatStats["CRIT_DMG"]
 	finalATK := calcFinalAttack(req.BaseATK, stats["BASE_ATK"], stats["ATK_PERCENT"], stats["ATK_FLAT"])

@@ -1075,9 +1075,11 @@ const STAT_LABELS = {
 };
 const PERCENT_STATS = new Set(['LACERATION_DMG','ELECTRIC_SHARP_DMG','HP_PERCENT','ATK_PERCENT','DEF_PERCENT','CRIT_RATE','CRIT_DMG','PEN_RATIO','ANOMALY_MASTERY','ENERGY_REGEN','IMPACT','FIRE_DMG','ICE_DMG','ELECTRIC_DMG','PHYSICAL_DMG','ETHER_DMG','WIND_DMG','LUMIFLUX_DMG','ELEMENT_DMG','ANOMALY_DMG_BONUS','SQUAD_DMG_BONUS','SHEER_DMG_BONUS','VELINA_CORE_DMG_BONUS','VORTEX_WINDSWEPT_DMG','ETHER_RES_IGNORE','ICE_RES_IGNORE']);
 const STAT_ORDER = ['ADRENALINE_REGEN','LACERATION_DMG','SHARPNESS_REGEN','ELECTRIC_SHARP_DMG','CRIT_RATE','CRIT_DMG','ATK_PERCENT','HP_PERCENT','ANOMALY_PROFICIENCY','PEN_FLAT','PEN_RATIO','ATK_FLAT','HP_FLAT','BASE_ATK','BASE_HP','BASE_DEF','BASE_ANOMALY_MASTERY','SHEER_FORCE_FLAT','DEF_PERCENT','DEF_FLAT','ANOMALY_MASTERY','ANOMALY_MASTERY_MULT','ENERGY_REGEN','IMPACT','FIRE_DMG','ICE_DMG','ELECTRIC_DMG','PHYSICAL_DMG','ETHER_DMG','WIND_DMG','LUMIFLUX_DMG','ELEMENT_DMG','ANOMALY_DMG_BONUS','SQUAD_DMG_BONUS','SHEER_DMG_BONUS','INITIAL_ENERGY_REGEN','ANOMALY_MASTERY_FLAT','FINAL_ANOMALY_MASTERY','VELINA_CORE_DMG_BONUS','VORTEX_WINDSWEPT_DMG','ETHER_RES_IGNORE','ICE_RES_IGNORE'];
-const BUILTIN_SET_NAMES = ['啄木鸟电音','震星迪斯科','河豚电音','激素朋克','摇摆爵士','灵魂摇滚','自由蓝调','极地重金属','炎狱重金属','雷暴重金属','獠牙重金属','混沌重金属','原始朋克','混沌爵士','折枝剑歌','静听嘉音','法厄同之歌','如影相随','云岿如我','山大王','月光骑士颂','拂晓生花','雪兔梦游仙境','囚徒手记','流光咏叹','沧浪行歌','呼啸沙龙','拂晓行纪','荧光蛛眼','谶羽之誓','荆棘玫瑰'];
+const BUILTIN_SET_NAMES = ['啄木鸟电音','震星迪斯科','河豚电音','激素朋克','摇摆爵士','灵魂摇滚','自由蓝调','极地重金属','炎狱重金属','雷暴重金属','獠牙重金属','混沌重金属','原始朋克','混沌爵士','折枝剑歌','静听嘉音','法厄同之歌','如影相随','云岿如我','山大王','月光骑士颂','拂晓生花','雪兔梦游仙境','囚徒手记','流光咏叹','沧浪行歌','呼啸沙龙','拂晓行纪','荧光蛛眼','谶羽之誓','荆棘玫瑰','星之碑','赤翼夜曲'];
 const DRIVE_SET_RELEASE_ORDER = Object.fromEntries(BUILTIN_SET_NAMES.map((name,index)=>[name,index+1]));
 const DRIVE_SET_INFO = {
+  '星之碑': {two:'2件套：防御力 +16%。',four:'4件套：暴击率 +12%；造成火属性锐化伤害时，无视敌人20%防御力。',model:'2件套防御计入面板；4件套暴击计入实战参考。火属性锋御额外显示无视防御20%，不模拟敌方防御，不计入伤害指数。'},
+  '赤翼夜曲': {two:'2件套：能量自动回复 +20%。',four:'4件套：暴击伤害 +30%、造成失衡值 +5%；击破角色暴击率≥50%时发动强化特殊技或连携技，使全队锐化伤害 +8%，持续25秒，全队唯一。',model:'2件套回能计入面板；4件套暴伤计入实战参考，失衡值单独展示（不增加冲击力）。仅击破角色实战暴击≥50%时显示已触发团队锐化增伤8%；不自动传给其他配装目标。50%门槛不限制暴伤和失衡加成。'},
   '呼啸沙龙': {two:'2件套：风属性伤害 +10%。',four:'4件套：发动强化特殊技时异常精通 +25，最多 2 层、持续 40 秒；触发风化后造成伤害 +18%，持续 40 秒。',model:'本工具的实战参考按 2 层满叠计入异常精通 +50，并按已触发风化计入通用增伤 +18%；不混入角色详情面板。'},
   '拂晓行纪': {two:'2件套：以太伤害 +10%。',four:'4件套：以太属性代理人暴击伤害 +30%；发动强化特殊技或终结技时攻击力 +10%，持续 30 秒。',model:'v1.18 延续 Pro 校准口径：4件套暴伤 +30% 与触发攻击力 +10% 均不写入角色详情面板；结果区“有效词条”按游戏面板口径显示；二者作为实战参考/排序参考显示。'},
   '荧光蛛眼': {two:'截图校验新增套装名；当前版本先支持录入、筛选、4+2 搜索与有效词条校验。',four:'4件套效果暂不写入角色详情面板；如需完整战斗模型，后续再按官方资料补充。',model:'v1.18 暂按无静态2件套面板加成处理，仅用于爱芮截图回归和库存检索。'},
@@ -1115,7 +1117,7 @@ let inventoryViewMode = localStorage.getItem('zzzInventoryViewMode') === 'table'
 let selectedInventoryDiscId = '';
 function escapeHtml(value){return String(value??'').replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
 function highlightDataNumbers(value){return String(value??'').split(/(-?\d+(?:\.\d+)?%?)/g).map((part,index)=>index%2?`<span class="dataNumber">${escapeHtml(part)}</span>`:escapeHtml(part)).join('');}
-const NEW_AGENT_REFERENCE_LABELS={FIRE_SHARP_DMG:'火属性锐化增伤%',DEF_IGNORE:'无视防御%',SHIELD_BONUS:'施加护盾提升%',ROBIN_SQUAD_LACERATION_DMG:'全队锐暴伤害%',ROBIN_SQUAD_DEF:'全队防御提升',ROBIN_SHIELD_CAP:'和鸣护盾上限',WIND_RES_IGNORE:'无视风抗%',EX_DAZE_BONUS:'强化特殊技失衡提升%',OTHER_SQUAD_DMG_BONUS:'其他队友增伤%',ROXY_IMPACT_FLAT:'核心固定冲击提升',FINAL_IMPACT:'实战冲击力',ROXY_SQUAD_CRIT_DMG:'全队对应属性暴伤%',ROXY_SQUAD_LACERATION_DMG:'全队对应属性锐暴伤害%',ANOMALY_CRIT_RATE:'异常暴击率%',ANOMALY_CRIT_DMG:'异常暴击伤害%',ANOMALY_CRIT_MULTIPLIER:'异常暴击期望倍率'};
+const NEW_AGENT_REFERENCE_LABELS={DAZE_BONUS:'造成失衡值提升%',FIRE_SHARP_DEF_IGNORE:'火属性锐化无视防御%',SQUAD_SHARP_DMG_BONUS:'全队锐化伤害提升%',FIRE_SHARP_DMG:'火属性锐化增伤%',DEF_IGNORE:'无视防御%',SHIELD_BONUS:'施加护盾提升%',ROBIN_SQUAD_LACERATION_DMG:'全队锐暴伤害%',ROBIN_SQUAD_DEF:'全队防御提升',ROBIN_SHIELD_CAP:'和鸣护盾上限',WIND_RES_IGNORE:'无视风抗%',EX_DAZE_BONUS:'强化特殊技失衡提升%',OTHER_SQUAD_DMG_BONUS:'其他队友增伤%',ROXY_IMPACT_FLAT:'核心固定冲击提升',FINAL_IMPACT:'实战冲击力',ROXY_SQUAD_CRIT_DMG:'全队对应属性暴伤%',ROXY_SQUAD_LACERATION_DMG:'全队对应属性锐暴伤害%',ANOMALY_CRIT_RATE:'异常暴击率%',ANOMALY_CRIT_DMG:'异常暴击伤害%',ANOMALY_CRIT_MULTIPLIER:'异常暴击期望倍率'};
 Object.assign(STAT_LABELS,NEW_AGENT_REFERENCE_LABELS);
 for(const key of Object.keys(NEW_AGENT_REFERENCE_LABELS))if(NEW_AGENT_REFERENCE_LABELS[key].endsWith('%'))PERCENT_STATS.add(key);
 const INTERNAL_COMBAT_STATS=new Set(['ROXY_ATK_CAP','ROXY_IMPACT_CAP','ROXY_CRIT_DMG_CAP','ROXY_LACERATION_CAP']);
@@ -1660,7 +1662,7 @@ function inventoryAssetCircleHtml(kind,name,alt){
   const map=kind==='agent'?(window.AGENT_ASSETS||{}):(window.DRIVE_DISC_ASSETS||{});
   const key=kind==='agent'?normalizedAgentAssetName(name):String(name||'').trim();
   const src=map[key]||'';
-  const layout=kind==='disc'&&(key==='谶羽之誓'||key==='荆棘玫瑰')?' data-asset-layout="precut"':'';
+  const layout=kind==='disc'&&(['谶羽之誓','荆棘玫瑰','星之碑','赤翼夜曲'].includes(key))?' data-asset-layout="precut"':'';
   const focus=kind==='agent'?(window.AGENT_ASSET_FOCUS||{})[key]:null;
   const focusStyle=focus&&Number.isFinite(Number(focus.left))&&Number.isFinite(Number(focus.top))?` style="--agent-image-left:${Number(focus.left)}%;--agent-image-top:${Number(focus.top)}%"`:'';
   const image=src?`<img src="${escapeHtml(src)}" alt="${escapeHtml(alt||key)}" decoding="async">`:'';

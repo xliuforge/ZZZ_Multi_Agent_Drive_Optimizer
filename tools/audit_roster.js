@@ -63,7 +63,7 @@ const latestDriveSets = builtInSets.slice().reverse();
 const releaseOrderingErrors = [];
 if (releaseSortedCharacters[0]?.name !== '知更鸟') releaseOrderingErrors.push(`最新代理人应为知更鸟，实际为${releaseSortedCharacters[0]?.name || '空'}`);
 if (roleReleaseOrder[0]?.role !== 'DEFENSE') releaseOrderingErrors.push(`默认最新职业应为防护，实际为${roleReleaseOrder[0]?.label || '空'}`);
-if (latestDriveSets[0] !== '荆棘玫瑰' || latestDriveSets[1] !== '谶羽之誓') releaseOrderingErrors.push(`最新驱动盘顺序错误：${latestDriveSets.slice(0, 2).join('、')}`);
+if (latestDriveSets[0] !== '赤翼夜曲' || latestDriveSets[1] !== '星之碑') releaseOrderingErrors.push(`最新驱动盘顺序错误：${latestDriveSets.slice(0, 2).join('、')}`);
 if (!index.includes("function sortSetNames(names){return Array.from(names).sort((a,b)=>releaseOrderOfDriveSet(b)-releaseOrderOfDriveSet(a)")) releaseOrderingErrors.push('套装下拉未使用版本倒序函数');
 if (!index.includes('fillRoleControl({selectNewest:true});')) releaseOrderingErrors.push('初始/清空流程未选择最新职业');
 
